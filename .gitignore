@@ -1,0 +1,41 @@
+# --- Gradle ---
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+
+# --- Kotlin ---
+.kotlin/
+*.salive
+
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# --- Other IDEs / editors ---
+.vscode/
+.fleet/
+.settings/
+.project
+.classpath
+bin/
+*.swp
+*~
+
+# --- Secrets / local config ---
+.env
+.env.*
+!.env.example
+
+# --- Runtime artifacts ---
+*.log
+logs/
+hs_err_pid*.log
+replay_pid*.log
+
+# --- OS ---
+.DS_Store
+Thumbs.db
