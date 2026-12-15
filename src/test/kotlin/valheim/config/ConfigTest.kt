@@ -40,6 +40,37 @@ class ConfigTest {
     }
 
     @Test
+    fun `blank optional names fall back to defaults`() {
+        val config = Config.fromEnv(
+            mapOf(
+                "GUILD_ID" to "123",
+                "BOT_TOKEN" to "secret",
+                "RAIDER_ROLE_NAME" to "   ",
+                "TRIAL_ROLE_NAME" to "",
+                "OFFICER_ROLE_NAME" to "   ",
+                "COUNCIL_CATEGORY_NAME" to "",
+                "ARCHIVE_CATEGORY_NAME" to "   ",
+            ),
+        )
+        assertEquals("Raider", config.raiderRoleName)
+        assertEquals("Trial", config.trialRoleName)
+        assertEquals("Officer", config.officerRoleName)
+        assertEquals("Council", config.councilCategoryName)
+        assertEquals("Council Archive", config.archiveCategoryName)
+    }
+
+    @Test
+    fun `Config defaults match fromEnv defaults`() {
+        val fromEnv = Config.fromEnv(mapOf("GUILD_ID" to "123", "BOT_TOKEN" to "secret"))
+        val defaults = Config(guildId = 0L, botToken = "")
+        assertEquals(defaults.raiderRoleName, fromEnv.raiderRoleName)
+        assertEquals(defaults.trialRoleName, fromEnv.trialRoleName)
+        assertEquals(defaults.officerRoleName, fromEnv.officerRoleName)
+        assertEquals(defaults.councilCategoryName, fromEnv.councilCategoryName)
+        assertEquals(defaults.archiveCategoryName, fromEnv.archiveCategoryName)
+    }
+
+    @Test
     fun `missing guild id stops the bot`() {
         val e = assertFailsWith<ConfigException> { Config.fromEnv(mapOf("BOT_TOKEN" to "secret")) }
         assertTrue(e.message!!.contains("GUILD_ID"))

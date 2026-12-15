@@ -7,11 +7,11 @@ package valheim.config
 data class Config(
     val guildId: Long,
     val botToken: String,
-    val raiderRoleName: String = "Raider",
-    val trialRoleName: String = "Trial",
-    val officerRoleName: String = "Officer",
-    val councilCategoryName: String = "Council",
-    val archiveCategoryName: String = "Council Archive",
+    val raiderRoleName: String = DEFAULT_RAIDER_ROLE_NAME,
+    val trialRoleName: String = DEFAULT_TRIAL_ROLE_NAME,
+    val officerRoleName: String = DEFAULT_OFFICER_ROLE_NAME,
+    val councilCategoryName: String = DEFAULT_COUNCIL_CATEGORY_NAME,
+    val archiveCategoryName: String = DEFAULT_ARCHIVE_CATEGORY_NAME,
 ) {
     companion object {
         const val GUILD_ID = "GUILD_ID"
@@ -22,6 +22,12 @@ data class Config(
         const val COUNCIL_CATEGORY_NAME = "COUNCIL_CATEGORY_NAME"
         const val ARCHIVE_CATEGORY_NAME = "ARCHIVE_CATEGORY_NAME"
 
+        const val DEFAULT_RAIDER_ROLE_NAME = "Raider"
+        const val DEFAULT_TRIAL_ROLE_NAME = "Trial"
+        const val DEFAULT_OFFICER_ROLE_NAME = "Officer"
+        const val DEFAULT_COUNCIL_CATEGORY_NAME = "Council"
+        const val DEFAULT_ARCHIVE_CATEGORY_NAME = "Council Archive"
+
         fun fromEnv(env: Map<String, String> = System.getenv()): Config {
             val guildId = env[GUILD_ID]?.toLongOrNull()
                 ?: throw ConfigException("$GUILD_ID is required and must be a valid guild snowflake")
@@ -30,11 +36,11 @@ data class Config(
             return Config(
                 guildId = guildId,
                 botToken = botToken,
-                raiderRoleName = env[RAIDER_ROLE_NAME] ?: "RaiderTest",
-                trialRoleName = env[TRIAL_ROLE_NAME] ?: "TrialTest",
-                officerRoleName = env[OFFICER_ROLE_NAME] ?: "OfficerTest",
-                councilCategoryName = env[COUNCIL_CATEGORY_NAME] ?: "Council",
-                archiveCategoryName = env[ARCHIVE_CATEGORY_NAME] ?: "Council Archive",
+                raiderRoleName = env[RAIDER_ROLE_NAME]?.takeIf { it.isNotBlank() } ?: DEFAULT_RAIDER_ROLE_NAME,
+                trialRoleName = env[TRIAL_ROLE_NAME]?.takeIf { it.isNotBlank() } ?: DEFAULT_TRIAL_ROLE_NAME,
+                officerRoleName = env[OFFICER_ROLE_NAME]?.takeIf { it.isNotBlank() } ?: DEFAULT_OFFICER_ROLE_NAME,
+                councilCategoryName = env[COUNCIL_CATEGORY_NAME]?.takeIf { it.isNotBlank() } ?: DEFAULT_COUNCIL_CATEGORY_NAME,
+                archiveCategoryName = env[ARCHIVE_CATEGORY_NAME]?.takeIf { it.isNotBlank() } ?: DEFAULT_ARCHIVE_CATEGORY_NAME,
             )
         }
     }
