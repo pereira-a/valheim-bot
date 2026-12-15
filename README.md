@@ -42,3 +42,7 @@ and Discord only appears behind two thin adapters (a state reader and an action 
 Role and category names are resolved once on startup, exact and case-sensitive. A missing or
 ambiguous name stops the valheim with a clear error.
 
+If your roles carry an emoji in their name (e.g. `⚔️ Raider`), the match is still exact: set the
+variable to the full role name including the emoji (`RAIDER_ROLE_NAME="⚔️ Raider"`). The defaults
+only work for roles named exactly `Raider`, `Trial` and `Officer`.
+

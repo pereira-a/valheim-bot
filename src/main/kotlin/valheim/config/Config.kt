@@ -30,9 +30,9 @@ data class Config(
             return Config(
                 guildId = guildId,
                 botToken = botToken,
-                raiderRoleName = env[RAIDER_ROLE_NAME] ?: "RaiderTest",
-                trialRoleName = env[TRIAL_ROLE_NAME] ?: "TrialTest",
-                officerRoleName = env[OFFICER_ROLE_NAME] ?: "OfficerTest",
+                raiderRoleName = env[RAIDER_ROLE_NAME] ?: "Raider",
+                trialRoleName = env[TRIAL_ROLE_NAME] ?: "Trial",
+                officerRoleName = env[OFFICER_ROLE_NAME] ?: "Officer",
                 councilCategoryName = env[COUNCIL_CATEGORY_NAME] ?: "Council",
                 archiveCategoryName = env[ARCHIVE_CATEGORY_NAME] ?: "Council Archive",
             )
