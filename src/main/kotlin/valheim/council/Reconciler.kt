@@ -29,7 +29,12 @@ object Reconciler {
             val active = channels.firstOrNull { it.category == Category.ACTIVE }
             val archived = channels.firstOrNull { it.category == Category.ARCHIVE }
             when {
-                // Already active: keep it (also covers Trial <-> Raider switches).
+                // Active but still carrying the `archived:` tag: a previous restore failed
+                // part-way (e.g. the rename was rate limited), so finish the job.
+                active != null && active.archivedDate != null ->
+                    actions += Action.Restore(active, member)
+
+                // Already active and fully restored: keep it (also covers Trial <-> Raider switches).
                 active != null -> Unit
                 // Archived: bring the existing channel back instead of creating a new one.
                 archived != null -> actions += Action.Restore(archived, member)

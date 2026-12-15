@@ -60,9 +60,12 @@ class ActionExecutor(
         val member = action.member
         val newName = ChannelNaming.active(member.username)
         val topic = TopicCodec.formatMember(channel.memberId)
-        gateway.moveChannel(channel.id, councilCategoryId)
-        gateway.renameChannel(channel.id, newName)
+        // Order matters: the `archived:` tag is cleared last so a restore that fails part-way
+        // (e.g. on the rename) is still detectable as "active channel with an archivedDate" and
+        // gets retried by the reconciler instead of being left stuck with a `-archived` suffix.
         gateway.grantMemberAccess(channel.id, channel.memberId)
+        gateway.renameChannel(channel.id, newName)
+        gateway.moveChannel(channel.id, councilCategoryId)
         gateway.setTopic(channel.id, topic)
         log.info("Restored council channel {} for member {}", channel.id, channel.memberId)
     }

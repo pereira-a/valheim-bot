@@ -140,6 +140,27 @@ class ReconcilerTest {
         assertEquals(listOf<Action>(Action.Restore(ch, m)), actions)
     }
 
+    @Test
+    fun `eligible member with a half-restored active channel is restored again`() {
+        val m = member(1, raider = true)
+        val ch = channel(
+            id = 10,
+            category = Category.ACTIVE,
+            memberId = 1,
+            name = "council-user1-archived",
+            archivedDate = LocalDate.of(2026, 12, 14),
+        )
+        val actions = Reconciler.plan(snapshot(listOf(m), listOf(ch)), now)
+        assertEquals(listOf<Action>(Action.Restore(ch, m)), actions)
+    }
+
+    @Test
+    fun `active channel without an archive tag is left untouched`() {
+        val m = member(1, raider = true)
+        val ch = activeChannel(10, 1) // archivedDate == null
+        assertTrue(Reconciler.plan(snapshot(listOf(m), listOf(ch)), now).isEmpty())
+    }
+
     // --- delete ---------------------------------------------------------------------------
 
     @Test
