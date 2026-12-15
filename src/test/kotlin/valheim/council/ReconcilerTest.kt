@@ -217,4 +217,27 @@ class ReconcilerTest {
         // m2 is already active; only m1 needs a channel.
         assertEquals(listOf<Action>(Action.Create(m1)), actions)
     }
+
+    // --- half-restored channels -----------------------------------------------------------
+
+    @Test
+    fun `active channel of an eligible member that still has the archived tag is restored`() {
+        val m = member(1, "Foo", raider = true)
+        val ch = channel(10, Category.ACTIVE, 1, "council-foo", archivedDate = LocalDate.of(2026, 12, 14))
+        assertEquals(listOf<Action>(Action.Restore(ch, m)), Reconciler.plan(snapshot(listOf(m), listOf(ch)), now))
+    }
+
+    @Test
+    fun `active channel of an eligible member still named archived is restored`() {
+        val m = member(1, "Foo", raider = true)
+        val ch = activeChannel(10, 1, "council-foo-archived")
+        assertEquals(listOf<Action>(Action.Restore(ch, m)), Reconciler.plan(snapshot(listOf(m), listOf(ch)), now))
+    }
+
+    @Test
+    fun `a username that legitimately ends in archived is left alone`() {
+        val m = member(1, "foo-archived", raider = true)
+        val ch = activeChannel(10, 1, "council-foo-archived")
+        assertTrue(Reconciler.plan(snapshot(listOf(m), listOf(ch)), now).isEmpty())
+    }
 }

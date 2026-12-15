@@ -87,10 +87,22 @@ class ActionExecutorTest {
         executor(gateway).apply(listOf(Action.Restore(ch, member)))
 
         val order = inOrder(gateway)
-        order.verify(gateway).moveChannel(10, councilId)
         order.verify(gateway).renameChannel(10, "council-foo-bar")
         order.verify(gateway).grantMemberAccess(10, 42)
         order.verify(gateway).setTopic(10, "member:42")
+        order.verify(gateway).moveChannel(10, councilId)
+    }
+
+    @Test
+    fun `restore that fails midway never moves the channel so it is retried`() = runTest {
+        val gateway = mock<DiscordGateway>()
+        whenever(gateway.renameChannel(any(), any())).thenThrow(RuntimeException("rate limited"))
+        val member = Member(42, "Foo Bar", raider = true)
+        val ch = channel(10, Category.ARCHIVE, 42, "council-foo-bar-archived", LocalDate.of(2026, 12, 14))
+
+        executor(gateway).apply(listOf(Action.Restore(ch, member)))
+
+        verify(gateway, never()).moveChannel(any(), any())
     }
 
     @Test

@@ -60,10 +60,14 @@ class ActionExecutor(
         val member = action.member
         val newName = ChannelNaming.active(member.username)
         val topic = TopicCodec.formatMember(channel.memberId)
-        gateway.moveChannel(channel.id, councilCategoryId)
+        // The category is what the reconciler uses to tell active from archived, so the move must be
+        // the LAST step: if any earlier step fails the channel stays archived and the next reconcile
+        // retries the whole restore, instead of leaving an "active" channel that still carries the
+        // -archived name and archived: tag and is never looked at again.
         gateway.renameChannel(channel.id, newName)
         gateway.grantMemberAccess(channel.id, channel.memberId)
         gateway.setTopic(channel.id, topic)
+        gateway.moveChannel(channel.id, councilCategoryId)
         log.info("Restored council channel {} for member {}", channel.id, channel.memberId)
     }
 

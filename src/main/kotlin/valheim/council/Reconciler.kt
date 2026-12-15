@@ -2,6 +2,8 @@ package valheim.council
 
 import valheim.council.domain.Action
 import valheim.council.domain.Category
+import valheim.council.domain.CouncilChannel
+import valheim.council.domain.Member
 import valheim.council.domain.Snapshot
 import java.time.LocalDate
 
@@ -29,6 +31,9 @@ object Reconciler {
             val active = channels.firstOrNull { it.category == Category.ACTIVE }
             val archived = channels.firstOrNull { it.category == Category.ARCHIVE }
             when {
+                // Active but still carrying archive leftovers (a restore that was interrupted by an
+                // older version of the bot): finish the restore. Restore is idempotent.
+                active != null && hasArchiveLeftovers(active, member) -> actions += Action.Restore(active, member)
                 // Already active: keep it (also covers Trial <-> Raider switches).
                 active != null -> Unit
                 // Archived: bring the existing channel back instead of creating a new one.
@@ -56,4 +61,8 @@ object Reconciler {
 
         return actions
     }
+
+    private fun hasArchiveLeftovers(channel: CouncilChannel, member: Member): Boolean =
+        channel.archivedDate != null ||
+            (channel.name.endsWith("-archived") && channel.name != ChannelNaming.active(member.username))
 }
