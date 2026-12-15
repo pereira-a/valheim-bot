@@ -20,12 +20,28 @@ class NameResolver {
     )
 
     private fun resolveRole(guild: Guild, name: String): Long {
-        val matches = guild.getRolesByName(name, false)
+        val normalized = normalize(name)
+        val matches = guild.roles.filter { normalize(it.name) == normalized }
         return when (matches.size) {
             0 -> throw ConfigException("Role '$name' not found in guild")
             1 -> matches[0].idLong
             else -> throw ConfigException("Role name '$name' is ambiguous: ${matches.size} roles match")
         }
+    }
+
+    /**
+     * Strips leading and trailing code points that are not letters or digits (emoji, variation
+     * selectors, ZWJ, spaces, punctuation) so that decorated role names such as "👑 Officer" match
+     * the configured name "Officer".
+     */
+    private fun normalize(name: String): String {
+        val codePoints = name.codePoints().toArray()
+        var start = 0
+        var end = codePoints.size - 1
+        while (start <= end && !Character.isLetterOrDigit(codePoints[start])) start++
+        while (end >= start && !Character.isLetterOrDigit(codePoints[end])) end--
+        if (start > end) return ""
+        return String(codePoints, start, end - start + 1)
     }
 
     private fun resolveCategory(guild: Guild, name: String): Long {

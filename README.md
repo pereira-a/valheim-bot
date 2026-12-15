@@ -39,6 +39,7 @@ and Discord only appears behind two thin adapters (a state reader and an action 
 | `COUNCIL_CATEGORY_NAME` | `Council`          |
 | `ARCHIVE_CATEGORY_NAME` | `Council Archive`  |
 
-Role and category names are resolved once on startup, exact and case-sensitive. A missing or
-ambiguous name stops the valheim with a clear error.
+Role and category names are resolved once on startup, exact and case-sensitive. Leading and
+trailing emoji and symbols in role names (for example `👑 Officer`) are ignored when matching. A
+missing or ambiguous name stops the valheim with a clear error.
 
