@@ -35,6 +35,7 @@ class StateReaderTest {
         whenever(m.idLong).thenReturn(id)
         whenever(m.user).thenReturn(u)
         whenever(u.name).thenReturn(name)
+        whenever(u.effectiveName).thenReturn(name)
         whenever(m.roles).thenReturn(roles)
         return m
     }

@@ -22,11 +22,13 @@ interface DiscordGateway {
     /** Sends [content] to the channel and pins it. */
     suspend fun pinMessage(channelId: Long, content: String)
 
-    suspend fun moveChannel(channelId: Long, categoryId: Long)
-
-    suspend fun renameChannel(channelId: Long, name: String)
-
-    suspend fun setTopic(channelId: Long, topic: String)
+    /**
+     * Moves the channel to [categoryId], renames it and sets its topic in a single Discord update.
+     *
+     * Channel edits (name/topic/parent) are rate-limited by Discord to about two per ten minutes
+     * per channel, so archive/restore must do all three in one request.
+     */
+    suspend fun updateChannel(channelId: Long, categoryId: Long, name: String, topic: String)
 
     suspend fun deleteChannel(channelId: Long)
 }

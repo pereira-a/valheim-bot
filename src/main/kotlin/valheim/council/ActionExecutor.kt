@@ -48,10 +48,8 @@ class ActionExecutor(
         val username = action.member?.username ?: ChannelNaming.usernameFromChannelName(channel.name)
         val newName = ChannelNaming.archived(username)
         val topic = TopicCodec.formatArchived(channel.memberId, action.archiveDate)
-        gateway.moveChannel(channel.id, archiveCategoryId)
-        gateway.renameChannel(channel.id, newName)
+        gateway.updateChannel(channel.id, archiveCategoryId, newName, topic)
         gateway.revokeMemberAccess(channel.id, channel.memberId)
-        gateway.setTopic(channel.id, topic)
         log.info("Archived council channel {} for member {}", channel.id, channel.memberId)
     }
 
@@ -60,10 +58,8 @@ class ActionExecutor(
         val member = action.member
         val newName = ChannelNaming.active(member.username)
         val topic = TopicCodec.formatMember(channel.memberId)
-        gateway.moveChannel(channel.id, councilCategoryId)
-        gateway.renameChannel(channel.id, newName)
+        gateway.updateChannel(channel.id, councilCategoryId, newName, topic)
         gateway.grantMemberAccess(channel.id, channel.memberId)
-        gateway.setTopic(channel.id, topic)
         log.info("Restored council channel {} for member {}", channel.id, channel.memberId)
     }
 

@@ -60,10 +60,8 @@ class ActionExecutorTest {
         executor(gateway).apply(listOf(Action.Archive(ch, member, date)))
 
         val order = inOrder(gateway)
-        order.verify(gateway).moveChannel(10, archiveId)
-        order.verify(gateway).renameChannel(10, "council-foo-bar-archived")
+        order.verify(gateway).updateChannel(10, archiveId, "council-foo-bar-archived", "member:42 archived:2026-12-14")
         order.verify(gateway).revokeMemberAccess(10, 42)
-        order.verify(gateway).setTopic(10, "member:42 archived:2026-12-14")
     }
 
     @Test
@@ -74,7 +72,7 @@ class ActionExecutorTest {
 
         executor(gateway).apply(listOf(Action.Archive(ch, null, date)))
 
-        verify(gateway).renameChannel(10, "council-foo-bar-archived")
+        verify(gateway).updateChannel(10, archiveId, "council-foo-bar-archived", "member:42 archived:2026-12-14")
         verify(gateway).revokeMemberAccess(10, 42)
     }
 
@@ -87,10 +85,8 @@ class ActionExecutorTest {
         executor(gateway).apply(listOf(Action.Restore(ch, member)))
 
         val order = inOrder(gateway)
-        order.verify(gateway).moveChannel(10, councilId)
-        order.verify(gateway).renameChannel(10, "council-foo-bar")
+        order.verify(gateway).updateChannel(10, councilId, "council-foo-bar", "member:42")
         order.verify(gateway).grantMemberAccess(10, 42)
-        order.verify(gateway).setTopic(10, "member:42")
     }
 
     @Test

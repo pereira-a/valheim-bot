@@ -48,19 +48,13 @@ class JdaDiscordGateway(private val guild: Guild) : DiscordGateway {
         channel.sendMessage(content).await().pin().await()
     }
 
-    override suspend fun moveChannel(channelId: Long, categoryId: Long) {
+    override suspend fun updateChannel(channelId: Long, categoryId: Long, name: String, topic: String) {
         val channel = guild.getTextChannelById(channelId) ?: return
-        channel.manager.setParent(requireCategory(categoryId)).await()
-    }
-
-    override suspend fun renameChannel(channelId: Long, name: String) {
-        val channel = guild.getTextChannelById(channelId) ?: return
-        channel.manager.setName(name).await()
-    }
-
-    override suspend fun setTopic(channelId: Long, topic: String) {
-        val channel = guild.getTextChannelById(channelId) ?: return
-        channel.manager.setTopic(topic).await()
+        channel.manager
+            .setParent(requireCategory(categoryId))
+            .setName(name)
+            .setTopic(topic)
+            .await()
     }
 
     override suspend fun deleteChannel(channelId: Long) {
