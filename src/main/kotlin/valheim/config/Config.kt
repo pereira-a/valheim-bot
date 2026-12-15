@@ -7,9 +7,9 @@ package valheim.config
 data class Config(
     val guildId: Long,
     val botToken: String,
-    val raiderRoleName: String = "Raider",
-    val trialRoleName: String = "Trial",
-    val officerRoleName: String = "Officer",
+    val raiderRoleName: String = "⚔️ Raider",
+    val trialRoleName: String = "🌱 Trial",
+    val officerRoleName: String = "👑 Officer",
     val councilCategoryName: String = "Council",
     val archiveCategoryName: String = "Council Archive",
 ) {
@@ -30,9 +30,9 @@ data class Config(
             return Config(
                 guildId = guildId,
                 botToken = botToken,
-                raiderRoleName = env[RAIDER_ROLE_NAME] ?: "RaiderTest",
-                trialRoleName = env[TRIAL_ROLE_NAME] ?: "TrialTest",
-                officerRoleName = env[OFFICER_ROLE_NAME] ?: "OfficerTest",
+                raiderRoleName = env[RAIDER_ROLE_NAME] ?: "⚔️ Raider",
+                trialRoleName = env[TRIAL_ROLE_NAME] ?: "🌱 Trial",
+                officerRoleName = env[OFFICER_ROLE_NAME] ?: "👑 Officer",
                 councilCategoryName = env[COUNCIL_CATEGORY_NAME] ?: "Council",
                 archiveCategoryName = env[ARCHIVE_CATEGORY_NAME] ?: "Council Archive",
             )

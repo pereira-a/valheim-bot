@@ -12,9 +12,9 @@ class ConfigTest {
         val config = Config.fromEnv(mapOf("GUILD_ID" to "123", "BOT_TOKEN" to "secret"))
         assertEquals(123L, config.guildId)
         assertEquals("secret", config.botToken)
-        assertEquals("Raider", config.raiderRoleName)
-        assertEquals("Trial", config.trialRoleName)
-        assertEquals("Officer", config.officerRoleName)
+        assertEquals("⚔️ Raider", config.raiderRoleName)
+        assertEquals("🌱 Trial", config.trialRoleName)
+        assertEquals("👑 Officer", config.officerRoleName)
         assertEquals("Council", config.councilCategoryName)
         assertEquals("Council Archive", config.archiveCategoryName)
     }

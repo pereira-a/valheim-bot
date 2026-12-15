@@ -33,9 +33,9 @@ and Discord only appears behind two thin adapters (a state reader and an action 
 |-------------------------|--------------------|
 | `GUILD_ID`              | (required)         |
 | `BOT_TOKEN`             | (required)         |
-| `RAIDER_ROLE_NAME`      | `Raider`           |
-| `TRIAL_ROLE_NAME`       | `Trial`            |
-| `OFFICER_ROLE_NAME`     | `Officer`          |
+| `RAIDER_ROLE_NAME`      | `⚔️ Raider`        |
+| `TRIAL_ROLE_NAME`       | `🌱 Trial`         |
+| `OFFICER_ROLE_NAME`     | `👑 Officer`       |
 | `COUNCIL_CATEGORY_NAME` | `Council`          |
 | `ARCHIVE_CATEGORY_NAME` | `Council Archive`  |
 

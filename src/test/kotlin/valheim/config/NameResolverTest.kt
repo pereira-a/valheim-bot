@@ -27,9 +27,9 @@ class NameResolverTest {
         val council = category(40)
         val archive = category(50)
 
-        whenever(guild.getRolesByName("Raider", false)).thenReturn(listOf(raider))
-        whenever(guild.getRolesByName("Trial", false)).thenReturn(listOf(trial))
-        whenever(guild.getRolesByName("Officer", false)).thenReturn(listOf(officer))
+        whenever(guild.getRolesByName("⚔️ Raider", false)).thenReturn(listOf(raider))
+        whenever(guild.getRolesByName("🌱 Trial", false)).thenReturn(listOf(trial))
+        whenever(guild.getRolesByName("👑 Officer", false)).thenReturn(listOf(officer))
         whenever(guild.getCategoriesByName("Council", false)).thenReturn(listOf(council))
         whenever(guild.getCategoriesByName("Council Archive", false)).thenReturn(listOf(archive))
 
@@ -46,10 +46,10 @@ class NameResolverTest {
     @Test
     fun `a missing role stops the bot with a clear message`() {
         val guild = mock<Guild>()
-        whenever(guild.getRolesByName("Raider", false)).thenReturn(emptyList())
+        whenever(guild.getRolesByName("⚔️ Raider", false)).thenReturn(emptyList())
 
         val e = assertFailsWith<ConfigException> { NameResolver().resolve(guild, config()) }
-        assertTrue(e.message!!.contains("Raider"), e.message)
+        assertTrue(e.message!!.contains("⚔️ Raider"), e.message)
     }
 
     @Test
@@ -57,7 +57,7 @@ class NameResolverTest {
         val guild = mock<Guild>()
         val a = role(10)
         val b = role(11)
-        whenever(guild.getRolesByName("Raider", false)).thenReturn(listOf(a, b))
+        whenever(guild.getRolesByName("⚔️ Raider", false)).thenReturn(listOf(a, b))
 
         val e = assertFailsWith<ConfigException> { NameResolver().resolve(guild, config()) }
         assertTrue(e.message!!.contains("ambiguous"), e.message)
@@ -69,9 +69,9 @@ class NameResolverTest {
         val raider = role(10)
         val trial = role(20)
         val officer = role(30)
-        whenever(guild.getRolesByName("Raider", false)).thenReturn(listOf(raider))
-        whenever(guild.getRolesByName("Trial", false)).thenReturn(listOf(trial))
-        whenever(guild.getRolesByName("Officer", false)).thenReturn(listOf(officer))
+        whenever(guild.getRolesByName("⚔️ Raider", false)).thenReturn(listOf(raider))
+        whenever(guild.getRolesByName("🌱 Trial", false)).thenReturn(listOf(trial))
+        whenever(guild.getRolesByName("👑 Officer", false)).thenReturn(listOf(officer))
         whenever(guild.getCategoriesByName("Council", false)).thenReturn(emptyList())
 
         val e = assertFailsWith<ConfigException> { NameResolver().resolve(guild, config()) }
@@ -86,9 +86,9 @@ class NameResolverTest {
         val officer = role(30)
         val a = category(40)
         val b = category(41)
-        whenever(guild.getRolesByName("Raider", false)).thenReturn(listOf(raider))
-        whenever(guild.getRolesByName("Trial", false)).thenReturn(listOf(trial))
-        whenever(guild.getRolesByName("Officer", false)).thenReturn(listOf(officer))
+        whenever(guild.getRolesByName("⚔️ Raider", false)).thenReturn(listOf(raider))
+        whenever(guild.getRolesByName("🌱 Trial", false)).thenReturn(listOf(trial))
+        whenever(guild.getRolesByName("👑 Officer", false)).thenReturn(listOf(officer))
         whenever(guild.getCategoriesByName("Council", false)).thenReturn(listOf(a, b))
 
         val e = assertFailsWith<ConfigException> { NameResolver().resolve(guild, config()) }
