@@ -30,7 +30,7 @@ class StateReader(
             .map { member ->
                 Member(
                     id = member.idLong,
-                    username = member.user.name,
+                    username = member.user.effectiveName,
                     raider = member.roles.any { it.idLong == config.raiderRoleId },
                     trial = member.roles.any { it.idLong == config.trialRoleId },
                     officer = member.roles.any { it.idLong == config.officerRoleId },
