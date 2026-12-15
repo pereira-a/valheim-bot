@@ -40,4 +40,23 @@ class ChannelNamingTest {
     fun `recovers username from an archived channel name`() {
         assertEquals("foo", ChannelNaming.usernameFromChannelName("council-foo-archived"))
     }
+
+    @Test
+    fun `emoji only name sanitizes to empty`() {
+        assertEquals("", ChannelNaming.sanitize("👑"))
+    }
+
+    @Test
+    fun `empty sanitized name falls back to the member id`() {
+        assertEquals("council-42", ChannelNaming.active("👑", "42"))
+        assertEquals("council-42-archived", ChannelNaming.archived("👑", "42"))
+        assertEquals("council-42", ChannelNaming.active("", "42"))
+        assertEquals("council-42-archived", ChannelNaming.archived("", "42"))
+    }
+
+    @Test
+    fun `active and archived keep working without a fallback`() {
+        assertEquals("council-foo", ChannelNaming.active("Foo"))
+        assertEquals("council-foo-archived", ChannelNaming.archived("Foo"))
+    }
 }

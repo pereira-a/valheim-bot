@@ -35,6 +35,7 @@ class StateReaderTest {
         whenever(m.idLong).thenReturn(id)
         whenever(m.user).thenReturn(u)
         whenever(u.name).thenReturn(name)
+        whenever(u.effectiveName).thenReturn(name)
         whenever(m.roles).thenReturn(roles)
         return m
     }
@@ -55,7 +56,8 @@ class StateReaderTest {
     @Test
     fun `maps members with their roster role flags`() {
         val guild = mock<Guild>()
-        val raider = member(1, "RaiderUser", 10)
+        val raider = member(1, "raider1", 10)
+        whenever(raider.user.effectiveName).thenReturn("Raider One")
         val trial = member(2, "TrialUser", 20)
         val officer = member(3, "OfficerUser", 30)
         val council = emptyCategory()
@@ -69,6 +71,7 @@ class StateReaderTest {
         assertEquals(3, snapshot.members.size)
         val byId = snapshot.members.associateBy { it.id }
         assertTrue(byId[1L]!!.raider)
+        assertEquals("Raider One", byId[1L]!!.username)
         assertTrue(byId[2L]!!.trial)
         assertTrue(byId[3L]!!.officer)
         assertFalse(byId[3L]!!.eligible)

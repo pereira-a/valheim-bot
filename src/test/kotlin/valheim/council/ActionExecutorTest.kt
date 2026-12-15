@@ -104,6 +104,29 @@ class ActionExecutorTest {
     }
 
     @Test
+    fun `create with an emoji-only username falls back to the member id`() = runTest {
+        val gateway = mock<DiscordGateway>()
+        whenever(gateway.createChannel(any(), any(), any())).thenReturn(999L)
+
+        val member = Member(42, "👑", raider = true)
+        executor(gateway).apply(listOf(Action.Create(member)))
+
+        verify(gateway).createChannel("council-42", councilId, "member:42")
+    }
+
+    @Test
+    fun `archive with an emoji-only username falls back to the member id`() = runTest {
+        val gateway = mock<DiscordGateway>()
+        val member = Member(42, "👑")
+        val ch = channel(10, Category.ACTIVE, 42, "council-42")
+        val date = LocalDate.of(2026, 12, 14)
+
+        executor(gateway).apply(listOf(Action.Archive(ch, member, date)))
+
+        verify(gateway).renameChannel(10, "council-42-archived")
+    }
+
+    @Test
     fun `a failing action is skipped and later actions still run`() = runTest {
         val gateway = mock<DiscordGateway>()
         whenever(gateway.createChannel(any(), any(), any())).thenThrow(RuntimeException("boom"))

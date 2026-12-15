@@ -35,7 +35,7 @@ class ActionExecutor(
 
     private suspend fun create(action: Action.Create) {
         val member = action.member
-        val name = ChannelNaming.active(member.username)
+        val name = ChannelNaming.active(member.username, member.id.toString())
         val topic = TopicCodec.formatMember(member.id)
         val channelId = gateway.createChannel(name, councilCategoryId, topic)
         gateway.grantMemberAccess(channelId, member.id)
@@ -46,7 +46,8 @@ class ActionExecutor(
     private suspend fun archive(action: Action.Archive) {
         val channel = action.channel
         val username = action.member?.username ?: ChannelNaming.usernameFromChannelName(channel.name)
-        val newName = ChannelNaming.archived(username)
+        val fallback = action.member?.id?.toString() ?: ""
+        val newName = ChannelNaming.archived(username, fallback)
         val topic = TopicCodec.formatArchived(channel.memberId, action.archiveDate)
         gateway.moveChannel(channel.id, archiveCategoryId)
         gateway.renameChannel(channel.id, newName)
@@ -58,7 +59,7 @@ class ActionExecutor(
     private suspend fun restore(action: Action.Restore) {
         val channel = action.channel
         val member = action.member
-        val newName = ChannelNaming.active(member.username)
+        val newName = ChannelNaming.active(member.username, member.id.toString())
         val topic = TopicCodec.formatMember(channel.memberId)
         gateway.moveChannel(channel.id, councilCategoryId)
         gateway.renameChannel(channel.id, newName)
