@@ -48,10 +48,12 @@ class ActionExecutor(
         val username = action.member?.username ?: ChannelNaming.usernameFromChannelName(channel.name)
         val newName = ChannelNaming.archived(username)
         val topic = TopicCodec.formatArchived(channel.memberId, action.archiveDate)
-        gateway.moveChannel(channel.id, archiveCategoryId)
-        gateway.renameChannel(channel.id, newName)
+        // Access is revoked first and the move (the active/archived marker the reconciler reads)
+        // comes last, so a failure midway leaves the channel active and the next reconcile retries.
         gateway.revokeMemberAccess(channel.id, channel.memberId)
+        gateway.renameChannel(channel.id, newName)
         gateway.setTopic(channel.id, topic)
+        gateway.moveChannel(channel.id, archiveCategoryId)
         log.info("Archived council channel {} for member {}", channel.id, channel.memberId)
     }
 

@@ -116,6 +116,21 @@ class ReconcilerTest {
     }
 
     @Test
+    fun `raider promoted to officer who keeps the raider role is archived`() {
+        val m = member(1, raider = true, officer = true)
+        val ch = activeChannel(10, 1)
+        val actions = Reconciler.plan(snapshot(listOf(m), listOf(ch)), now)
+        assertEquals(listOf<Action>(Action.Archive(ch, m, now)), actions)
+    }
+
+    @Test
+    fun `trial promoted to officer who keeps the trial role is archived`() {
+        val m = member(1, trial = true, officer = true)
+        val ch = activeChannel(10, 1)
+        assertEquals(listOf<Action>(Action.Archive(ch, m, now)), Reconciler.plan(snapshot(listOf(m), listOf(ch)), now))
+    }
+
+    @Test
     fun `member who left archives the active channel with no member attached`() {
         val ch = activeChannel(10, 1)
         val actions = Reconciler.plan(snapshot(emptyList(), listOf(ch)), now)

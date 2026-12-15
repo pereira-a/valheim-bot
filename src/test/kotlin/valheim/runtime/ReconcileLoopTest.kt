@@ -68,4 +68,28 @@ class ReconcileLoopTest {
         verify(reader, atLeastOnce()).readSnapshot()
         verify(executor, never()).apply(any())
     }
+
+    @Test
+    fun `runForever survives a failing run and handles the next request`() = runTest {
+        val queue = ReconcileQueue()
+        val reader = mock<StateReader>()
+        val executor = mock<ActionExecutor>()
+        val loop = ReconcileLoop(queue, reader, executor) { LocalDate.of(2026, 12, 14) }
+
+        val officer = Member(1, "Foo", raider = true, officer = true)
+        val channel = valheim.council.domain.CouncilChannel(10, valheim.council.domain.Category.ACTIVE, "council-foo", 1, null)
+        whenever(reader.readSnapshot())
+            .thenThrow(RuntimeException("boom"))
+            .thenReturn(Snapshot(listOf(officer), listOf(channel)))
+
+        backgroundScope.launch { loop.runForever() }
+        queue.request()
+        runCurrent()
+        queue.request()
+        runCurrent()
+
+        val captor = argumentCaptor<List<Action>>()
+        verify(executor).apply(captor.capture())
+        assertEquals(listOf<Action>(Action.Archive(channel, officer, LocalDate.of(2026, 12, 14))), captor.firstValue)
+    }
 }

@@ -3,6 +3,8 @@ package valheim.runtime
 import valheim.council.ActionExecutor
 import valheim.council.Reconciler
 import valheim.discord.StateReader
+import kotlinx.coroutines.CancellationException
+import org.slf4j.LoggerFactory
 import java.time.LocalDate
 
 /**
@@ -15,10 +17,20 @@ class ReconcileLoop(
     private val executor: ActionExecutor,
     private val clock: () -> LocalDate = { LocalDate.now() },
 ) {
+    private val log = LoggerFactory.getLogger(ReconcileLoop::class.java)
+
     suspend fun runForever() {
         while (true) {
             queue.awaitRequest()
-            runOnce()
+            try {
+                runOnce()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // One bad run (e.g. an unreadable snapshot) must not kill the loop: the bot would
+                // silently stop reacting to every later role change until restarted.
+                log.error("Reconcile run failed; waiting for the next request", e)
+            }
         }
     }
 

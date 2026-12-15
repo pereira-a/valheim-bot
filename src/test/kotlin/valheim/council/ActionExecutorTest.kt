@@ -60,10 +60,21 @@ class ActionExecutorTest {
         executor(gateway).apply(listOf(Action.Archive(ch, member, date)))
 
         val order = inOrder(gateway)
-        order.verify(gateway).moveChannel(10, archiveId)
-        order.verify(gateway).renameChannel(10, "council-foo-bar-archived")
         order.verify(gateway).revokeMemberAccess(10, 42)
+        order.verify(gateway).renameChannel(10, "council-foo-bar-archived")
         order.verify(gateway).setTopic(10, "member:42 archived:2026-12-14")
+        order.verify(gateway).moveChannel(10, archiveId)
+    }
+
+    @Test
+    fun `archive that fails midway never moves the channel so it is retried`() = runTest {
+        val gateway = mock<DiscordGateway>()
+        whenever(gateway.renameChannel(any(), any())).thenThrow(RuntimeException("rate limited"))
+        val ch = channel(10, Category.ACTIVE, 42, "council-foo-bar")
+
+        executor(gateway).apply(listOf(Action.Archive(ch, Member(42, "Foo Bar"), LocalDate.of(2026, 12, 14))))
+
+        verify(gateway, never()).moveChannel(any(), any())
     }
 
     @Test
