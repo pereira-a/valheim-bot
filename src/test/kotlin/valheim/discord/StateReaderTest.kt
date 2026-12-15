@@ -34,7 +34,7 @@ class StateReaderTest {
         val roles = roleIds.map { role(it) }
         whenever(m.idLong).thenReturn(id)
         whenever(m.user).thenReturn(u)
-        whenever(u.name).thenReturn(name)
+        whenever(u.effectiveName).thenReturn(name)
         whenever(m.roles).thenReturn(roles)
         return m
     }
@@ -72,6 +72,7 @@ class StateReaderTest {
         assertTrue(byId[2L]!!.trial)
         assertTrue(byId[3L]!!.officer)
         assertFalse(byId[3L]!!.eligible)
+        assertEquals("RaiderUser", byId[1L]!!.username)
     }
 
     @Test
